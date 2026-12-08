@@ -807,6 +807,62 @@ func TestSweepProxmoxOrphans_ClearsEntryWhenVMReappearsInStore(t *testing.T) {
 	require.Empty(t, prov.destroys, "no destroy should happen once the row catches up")
 }
 
+// TestSweepProxmoxOrphans_ReusedVMIDDoesNotInheritStaleClock: a VM seen
+// without a store row (e.g. a draining VM mid-destroy, which ListRows
+// excludes) and then removed from PVE must not leave its first-seen
+// entry behind. Otherwise a later clone that reuses the VMID inherits
+// the stale clock and is destroyed on its very first sighting, before
+// its own store row is visible to the sweep (#496).
+func TestSweepProxmoxOrphans_ReusedVMIDDoesNotInheritStaleClock(t *testing.T) {
+	t.Parallel()
+	srv := runnersServer(t, []fakeRunner{})
+	defer srv.Close()
+
+	prov := &stubProv{
+		owned: []*provisioner.VM{{VMID: 4004, Node: "pve1", Name: "gh-runner-test-4004"}},
+	}
+	mgr := &fakeManager{rows: nil}
+	r, err := New(baseCfg(), newTestClient(t, srv), mgr, prov, silentLogger(), nil)
+	require.NoError(t, err)
+
+	t0 := time.Date(2026, 1, 1, 12, 0, 0, 0, time.UTC)
+	r.now = func() time.Time { return t0 }
+
+	// First tick: the outgoing VM is seen without a row and recorded.
+	require.NoError(t, r.Tick(context.Background()))
+	require.Contains(t, r.orphanProxmoxFirstSeen, 4004)
+
+	// The VM is destroyed and no longer reported by PVE. Its entry
+	// must be dropped even though the VMID never reappeared in the store.
+	prov.mu.Lock()
+	prov.owned = nil
+	prov.mu.Unlock()
+	r.now = func() time.Time { return t0.Add(10 * time.Second) }
+	require.NoError(t, r.Tick(context.Background()))
+	require.NotContains(t, r.orphanProxmoxFirstSeen, 4004,
+		"an entry must not outlive the VM it was recorded for")
+
+	// Well past grace, a fresh clone reuses the VMID and is listed by
+	// PVE before its row is visible. It is a first sighting, not an
+	// expired orphan.
+	prov.mu.Lock()
+	prov.owned = []*provisioner.VM{{VMID: 4004, Node: "pve1", Name: "gh-runner-test-4004"}}
+	prov.mu.Unlock()
+	t1 := t0.Add(5 * time.Minute)
+	r.now = func() time.Time { return t1 }
+	require.NoError(t, r.Tick(context.Background()))
+	require.Empty(t, prov.destroys,
+		"a reused VMID must start a fresh grace window, not inherit the previous VM's clock")
+	require.Equal(t, t1, r.orphanProxmoxFirstSeen[4004],
+		"the reused VMID must be recorded with its own first-seen time")
+
+	// The grace window still applies to the new VM if it really is an orphan.
+	r.now = func() time.Time { return t1.Add(baseCfg().OrphanGrace + time.Second) }
+	require.NoError(t, r.Tick(context.Background()))
+	require.Equal(t, []int{4004}, prov.destroys,
+		"past its own grace, a genuine orphan on a reused VMID is still destroyed")
+}
+
 // 14. Runners whose name does NOT match our prefix are ignored
 // (someone else's runners share the same scope).
 func TestReconcile_IgnoresForeignRunners(t *testing.T) {
