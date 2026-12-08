@@ -133,7 +133,8 @@ type Reconciler struct {
 	// pool worker has just cloned but hasn't yet booted+inserted —
 	// producing the "Configuration file does not exist" JIT-inject
 	// errors. Keys are VMIDs; entries are pruned when the VM
-	// reappears in the store rows snapshot.
+	// reappears in the store rows snapshot or is no longer reported
+	// by Proxmox.
 	orphanProxmoxFirstSeen map[int]time.Time
 
 	now func() time.Time // injected for tests
@@ -721,7 +722,10 @@ func (r *Reconciler) removeRunner(ctx context.Context, id int64) error {
 // production failure: VM 10006 cloned at T=0, destroyed by this sweep
 // at T+70s, JIT inject at T+115s then failed with "Configuration file
 // does not exist"). Entries are pruned when the VM reappears in
-// `known` on a later tick.
+// `known` on a later tick, or when Proxmox no longer reports it: a
+// VMID can be reused by a later clone, which must start its own grace
+// window rather than inherit a clock recorded for the destroyed VM
+// (#496).
 func (r *Reconciler) sweepProxmoxOrphans(ctx context.Context, rows []pool.RowSnapshot) {
 	pmoxVMs, err := r.prov.ListOwnedVMs(ctx)
 	if err != nil {
@@ -733,10 +737,21 @@ func (r *Reconciler) sweepProxmoxOrphans(ctx context.Context, rows []pool.RowSna
 		known[row.VMID] = struct{}{}
 	}
 
-	// Drop tracking for any VMID that has reappeared in the store so a
-	// future re-disappearance doesn't reuse the stale first-seen clock.
+	present := make(map[int]struct{}, len(pmoxVMs))
+	for _, pv := range pmoxVMs {
+		present[pv.VMID] = struct{}{}
+	}
+
+	// Drop tracking for any VMID that has reappeared in the store, or
+	// that Proxmox no longer reports, so a future re-disappearance or a
+	// clone that reuses the VMID doesn't inherit the stale first-seen
+	// clock. ListOwnedVMs skips unreachable nodes, so a VM on such a
+	// node also loses its entry; its grace restarts once the node
+	// answers again, which errs on the side of not destroying.
 	for vmid := range r.orphanProxmoxFirstSeen {
-		if _, ok := known[vmid]; ok {
+		_, inStore := known[vmid]
+		_, inPVE := present[vmid]
+		if inStore || !inPVE {
 			delete(r.orphanProxmoxFirstSeen, vmid)
 		}
 	}
