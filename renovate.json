@@ -1,7 +1,8 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:recommended"
+    "config:recommended",
+    "github>JeffResc/nix-common//config/automerge.json5"
   ],
   "postUpdateOptions": [
     "gomodTidy",

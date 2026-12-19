@@ -353,7 +353,7 @@ func newTestManager(t *testing.T, st *store.Store, prov provisioner.Provisioner,
 	}
 
 	metrics := observability.NewMetrics(prometheus.NewRegistry())
-	var w io.Writer = io.Discard //nolint:staticcheck // explicit interface type required so reassignment to testWriter compiles
+	var w io.Writer = io.Discard //nolint:staticcheck,revive // explicit interface type required so reassignment to testWriter compiles
 	if testing.Verbose() {
 		w = testWriter{t}
 	}
