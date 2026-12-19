@@ -1,9 +1,9 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:recommended",
-    "github>JeffResc/nix-common//config/automerge.json5"
+    "config:recommended"
   ],
+  "platformAutomerge": false,
   "postUpdateOptions": [
     "gomodTidy",
     "gomodUpdateImportPaths"
@@ -23,6 +23,26 @@
     }
   ],
   "packageRules": [
+    {
+      "description": "Automerge minor, patch, digest and pin updates, and lock file maintenance, once all checks are green. Copied from the nix-common automerge preset: Renovate can't load a preset from that private repo in a public one.",
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "pin",
+        "pinDigest",
+        "digest",
+        "lockFileMaintenance"
+      ],
+      "automerge": true
+    },
+    {
+      "description": "Under semver a 0.x minor bump may break the API, so it stays manual like a major.",
+      "matchUpdateTypes": [
+        "minor"
+      ],
+      "matchCurrentVersion": "/^v?0\\./",
+      "automerge": false
+    },
     {
       "description": "Bump all OpenTelemetry Go modules together. Their schema/semconv versions are coupled, so a piecemeal bump leaves the SDK and the app's semconv import on mismatched schema URLs and breaks resource.Merge.",
       "groupName": "opentelemetry-go",
