@@ -253,9 +253,9 @@ func (p *patAuth) NewScaleSetClient(
 }
 
 func (p *patAuth) NewRESTClient(_ context.Context, transportWraps ...TransportWrap) (*github.Client, error) {
-	httpClient := &http.Client{Transport: applyWraps(http.DefaultTransport, transportWraps)}
+	transport := applyWraps(http.DefaultTransport, transportWraps)
 	opts := []github.ClientOptionsFunc{
-		github.WithHTTPClient(httpClient),
+		github.WithTransport(transport),
 		github.WithAuthToken(p.token),
 	}
 	if p.restBaseURL != "" {
@@ -445,8 +445,8 @@ func (a *appAuth) NewRESTClient(_ context.Context, transportWraps ...TransportWr
 	// SetBaseURL when configured so the App installation-token
 	// fetch hits the right server; pair it with go-github
 	// WithURLs so subsequent REST calls follow.
-	httpClient := &http.Client{Transport: applyWraps(itr, transportWraps)}
-	opts := []github.ClientOptionsFunc{github.WithHTTPClient(httpClient)}
+	transport := applyWraps(itr, transportWraps)
+	opts := []github.ClientOptionsFunc{github.WithTransport(transport)}
 	if a.restBaseURL != "" {
 		itr.BaseURL = strings.TrimRight(a.restBaseURL, "/")
 		base := a.restBaseURL

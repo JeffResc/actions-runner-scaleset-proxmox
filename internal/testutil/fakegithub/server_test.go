@@ -21,7 +21,7 @@ func newGitHubClient(t *testing.T, srv *fakegithub.Server) *github.Client {
 	t.Helper()
 	base := srv.RESTBaseURL()
 	cli, err := github.NewClient(
-		github.WithHTTPClient(http.DefaultClient),
+		github.WithTransport(http.DefaultTransport),
 		github.WithURLs(&base, &base),
 	)
 	require.NoError(t, err)
