@@ -14,7 +14,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/google/go-github/v92/github"
+	"github.com/google/go-github/v94/github"
 	"github.com/luthermonson/go-proxmox"
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/prometheus/client_golang/prometheus/testutil"
@@ -75,7 +75,7 @@ func newTestClient(t *testing.T, srv *httptest.Server) *github.Client {
 	t.Helper()
 	base := srv.URL + "/"
 	cli, err := github.NewClient(
-		github.WithHTTPClient(http.DefaultClient),
+		github.WithTransport(http.DefaultTransport),
 		github.WithURLs(&base, &base),
 	)
 	require.NoError(t, err)

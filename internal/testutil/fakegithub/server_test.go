@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/google/go-github/v92/github"
+	"github.com/google/go-github/v94/github"
 	"github.com/stretchr/testify/require"
 
 	"github.com/jeffresc/actions-runner-scaleset-proxmox/internal/testutil/fakegithub"
@@ -21,7 +21,7 @@ func newGitHubClient(t *testing.T, srv *fakegithub.Server) *github.Client {
 	t.Helper()
 	base := srv.RESTBaseURL()
 	cli, err := github.NewClient(
-		github.WithHTTPClient(http.DefaultClient),
+		github.WithTransport(http.DefaultTransport),
 		github.WithURLs(&base, &base),
 	)
 	require.NoError(t, err)
