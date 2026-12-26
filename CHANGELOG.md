@@ -1,5 +1,78 @@
 # Changelog
 
+## [0.2.0](https://github.com/JeffResc/actions-runner-scaleset-proxmox/compare/actions-runner-scaleset-proxmox-v0.1.5...actions-runner-scaleset-proxmox-v0.2.0) (2026-12-26)
+
+
+### ⚠ BREAKING CHANGES
+
+* **config:** require every profile to advertise its scale set's labels, since a JIT runner carries none of its own and GitHub cannot tell one set's runners apart
+
+### Bug Fixes
+
+* **config:** require every profile to advertise its scale set's labels, since a JIT runner carries none of its own and GitHub cannot tell one set's runners apart ([1baf0c7](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/1baf0c77957850d6e350a7eb128e0f14c469f7b8))
+* **deps:** update module github.com/cenkalti/backoff/v7 to v7.0.1 ([d81b89d](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/d81b89d926013a177f65950692a4d73109868fc3))
+* **deps:** update module github.com/cenkalti/backoff/v7 to v7.0.1 ([e031045](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/e031045b9968a1ce82c3cb0a527fef336c49d6ac))
+* **deps:** update module github.com/cenkalti/backoff/v7 to v7.1.0 ([#514](https://github.com/JeffResc/actions-runner-scaleset-proxmox/issues/514)) ([986c0de](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/986c0deb9a412f7856656a0756461dcd8cff939f))
+* **deps:** update module github.com/cenkalti/backoff/v7 to v7.1.1 ([#516](https://github.com/JeffResc/actions-runner-scaleset-proxmox/issues/516)) ([767f608](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/767f608bb2e08e1ed11ffd0a562f78175bb343ec))
+* **deps:** update module github.com/cenkalti/backoff/v7 to v7.1.3 ([#517](https://github.com/JeffResc/actions-runner-scaleset-proxmox/issues/517)) ([564ee3b](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/564ee3b3554ba325b734d092c91e1ab3423a78d1))
+* **deps:** update module github.com/go-chi/chi/v5 to v5.5.0 ([#509](https://github.com/JeffResc/actions-runner-scaleset-proxmox/issues/509)) ([382d475](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/382d47512ecc13bcab2f1b7f7498c03d4d50c512))
+* **deps:** update module github.com/go-playground/validator/v10 to v10.30.4 ([ddbe21c](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/ddbe21c52856530713e42566acf79468cceeabfd))
+* **deps:** update module github.com/go-playground/validator/v10 to v10.30.4 ([091ef93](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/091ef93674b8b926b5685886b9ba2ab475465497))
+* **deps:** update module github.com/go-playground/validator/v10 to v10.30.5 ([c0833ed](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/c0833edd75d6c7e4d226dcc204ade2d4f8b189a0))
+* **deps:** update module github.com/go-playground/validator/v10 to v10.30.5 ([64db6ee](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/64db6ee811aa234fb5ece88cf30f61b611c8c7f4))
+* **deps:** update module github.com/go-playground/validator/v10 to v10.30.6 ([#507](https://github.com/JeffResc/actions-runner-scaleset-proxmox/issues/507)) ([5a09e2a](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/5a09e2aff72ba45d574d19a87b56ffd62ad19d60))
+* **deps:** update module github.com/go-viper/mapstructure/v2 to v2.6.0 ([#510](https://github.com/JeffResc/actions-runner-scaleset-proxmox/issues/510)) ([90df7f1](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/90df7f1b56aa05e0ba3ac56503ef87a096273e15))
+* **deps:** update module github.com/golang-jwt/jwt/v5 to v5.4.0 ([#511](https://github.com/JeffResc/actions-runner-scaleset-proxmox/issues/511)) ([5da7f7f](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/5da7f7fa42b2efa1e70becc966e6e7e5d75ae641))
+* **deps:** update module github.com/google/go-github/v90 to v91 ([44fa49c](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/44fa49cedf2c89ef6f502aabddf5108092db479a))
+* **deps:** update module github.com/google/go-github/v90 to v91 ([f06252a](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/f06252a1544b6d2d443ea68f3e87a2b508489043))
+* **deps:** update module github.com/google/go-github/v91 to v92 ([2cbe5de](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/2cbe5ded6431a9a8ce04655d3fe23fb9489e897d))
+* **deps:** update module github.com/google/go-github/v91 to v92 ([a79a97c](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/a79a97cb7b3e7c63cb33d5fee9f63e895eb10719))
+* **deps:** update module github.com/google/go-github/v92 to v94 ([#515](https://github.com/JeffResc/actions-runner-scaleset-proxmox/issues/515)) ([01f15d9](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/01f15d94bbb9ce2863e6c417c2b6235a563a1c97))
+* **deps:** update module github.com/hashicorp/raft to v1.8.0 ([#478](https://github.com/JeffResc/actions-runner-scaleset-proxmox/issues/478)) ([3a159ca](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/3a159caa64a3f768cc2e540163864dcc12ddb454))
+* **deps:** update module github.com/knadh/koanf/providers/env/v2 to v2.0.2 ([#483](https://github.com/JeffResc/actions-runner-scaleset-proxmox/issues/483)) ([80f56ef](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/80f56ef1343a9a49903fe0981c61c9a85026578d))
+* **deps:** update module github.com/knadh/koanf/v2 to v2.4.1 ([#484](https://github.com/JeffResc/actions-runner-scaleset-proxmox/issues/484)) ([d8810a5](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/d8810a55141b8f5b1392f12a228a74ed034a25d5))
+* **deps:** update module github.com/luthermonson/go-proxmox to v0.12.0 ([#485](https://github.com/JeffResc/actions-runner-scaleset-proxmox/issues/485)) ([4d00b70](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/4d00b70f589a29c31fafb739231c813ada3c2db0))
+* **deps:** update module github.com/prometheus/client_golang to v1.25.0 ([#488](https://github.com/JeffResc/actions-runner-scaleset-proxmox/issues/488)) ([b69f627](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/b69f62756da23e0e09035b99b8faa26f99b5c49d))
+* **deps:** update module golang.org/x/sync to v0.23.0 ([ea7e09c](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/ea7e09c80a09d68ea2495d9b9b62a028f387eda8))
+* **deps:** update module golang.org/x/sync to v0.23.0 ([d173d7c](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/d173d7c626e15e88159fdef1a6d56670293a27a1))
+* **deps:** update module golang.org/x/time to v0.16.0 ([ba14cd2](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/ba14cd2a53f038f8aead0b066e1d7d60c79f3c48))
+* **deps:** update module golang.org/x/time to v0.16.0 ([5b9321c](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/5b9321c81a978fedf36bf0da46911d5eccdba09c))
+* **deps:** update opentelemetry-go to v1.48.0 ([#487](https://github.com/JeffResc/actions-runner-scaleset-proxmox/issues/487)) ([fe1d4a4](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/fe1d4a4d072c04a4fa26a384a6afe91003f2d6fe))
+
+
+### Miscellaneous
+
+* **deps:** update actions/setup-go digest to d8cbb80 ([#502](https://github.com/JeffResc/actions-runner-scaleset-proxmox/issues/502)) ([bee16f5](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/bee16f5d51b14d3ae9fd8a12cf6799998c3293d7))
+* **deps:** update actions/upload-artifact digest to cf430e0 ([#482](https://github.com/JeffResc/actions-runner-scaleset-proxmox/issues/482)) ([c8820cb](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/c8820cbae30de1140c2cfa2f97a87b4605252b68))
+* **deps:** update azure/setup-helm digest to 2f5e7bc ([#503](https://github.com/JeffResc/actions-runner-scaleset-proxmox/issues/503)) ([f497a08](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/f497a0878e6c0c76ba30bacaea71470d93caa396))
+* **deps:** update dependency helm to v4.3.0 ([5e9202f](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/5e9202f15dcb465792b1112751ad079a2fd6ab11))
+* **deps:** update dependency helm to v4.3.0 ([69916f3](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/69916f3369443e1d1237519de9593eab283550ad))
+* **deps:** update dependency helm to v4.3.3 ([#506](https://github.com/JeffResc/actions-runner-scaleset-proxmox/issues/506)) ([f5fbe9a](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/f5fbe9a41747cd221ba24937cc98ce7076952c6c))
+* **deps:** update docker/build-push-action digest to c3c9e26 ([6496d78](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/6496d78e39ccb688afada519e0ad95cf95f03a2e))
+* **deps:** update docker/build-push-action digest to c3c9e26 ([e58da40](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/e58da40310c0d2ffa1d50f1d971410a6a5f89d68))
+* **deps:** update docker/dockerfile docker tag to v1.27 ([6d8a2ac](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/6d8a2ac3ef31292ee691693e913811a4302ffc4f))
+* **deps:** update docker/dockerfile docker tag to v1.27 ([0022532](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/0022532e9efa65d973e24eb85bc7f0d7474b7061))
+* **deps:** update docker/dockerfile docker tag to v1.29 ([#486](https://github.com/JeffResc/actions-runner-scaleset-proxmox/issues/486)) ([2b531cf](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/2b531cf11493883b5c5914fd8b45c65468603940))
+* **deps:** update docker/login-action digest to 8aa5831 ([#504](https://github.com/JeffResc/actions-runner-scaleset-proxmox/issues/504)) ([cfebb49](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/cfebb4960dc92722825aea77738e31f9b241744f))
+* **deps:** update docker/setup-buildx-action digest to f87e599 ([610b640](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/610b640d5f5d94b23524d6c24552fad624693e16))
+* **deps:** update docker/setup-buildx-action digest to f87e599 ([3065571](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/3065571c16ddd8fb07d5f9645b67c6e75a62d684))
+* **deps:** update docker/setup-qemu-action digest to 1f40c72 ([3126ce9](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/3126ce95d6333ab303b7a6b710938463731b5f8c))
+* **deps:** update docker/setup-qemu-action digest to 1f40c72 ([de3daac](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/de3daac037e75f413ff55445ca7d9c17ad5a9c1b))
+* **deps:** update docker/setup-qemu-action digest to 9901266 ([140b4da](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/140b4da6a3e7b50831f3b8b10486e62609e00ebd))
+* **deps:** update docker/setup-qemu-action digest to 9901266 ([89cb0d1](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/89cb0d1c56d598ec991945b21a94a856353fcd74))
+* **deps:** update go-toolchain ([593e0e3](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/593e0e3bf81fa28a2d53f3a1285db31ee52715b1))
+* **deps:** update go-toolchain ([f9b3dee](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/f9b3deeef5a14ec0118f4a6444d5828dcecc8ca4))
+* **deps:** update go-toolchain ([#489](https://github.com/JeffResc/actions-runner-scaleset-proxmox/issues/489)) ([b95f428](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/b95f428e2acededf365c9b3377258343ecb7482d))
+* **deps:** update go-toolchain to v1.27.1 ([639a18c](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/639a18c37e3b7266909764c0cd7b86f1723c6ee2))
+* **deps:** update go-toolchain to v1.27.1 ([88cd7b9](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/88cd7b9ad0da6b077c6456ede66bcaeda1215193))
+* **deps:** update golangci/golangci-lint-action action to v10 ([7cd6ffe](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/7cd6ffeb4c3fbf92e161c7eee9794ccad631a569))
+* **deps:** update golangci/golangci-lint-action action to v10 ([1159d4d](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/1159d4d08948e23ecc9507dcdcdab16b82235532))
+* **deps:** update googleapis/release-please-action digest to 27f1e90 ([#505](https://github.com/JeffResc/actions-runner-scaleset-proxmox/issues/505)) ([184b44f](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/184b44fcc0f35d90aa31222d6d7622860bc4443c))
+* **renovate:** automerge non-major updates once CI passes ([839e7b6](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/839e7b6ffae07f0590e5da34256af88f288192d2))
+* **renovate:** automerge non-major updates once CI passes ([cabefa6](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/cabefa6e65544612248b2134d2758a3c02eb9fb7))
+* **renovate:** copy the automerge rules in instead of extending nix-common ([5f25637](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/5f2563719ad7f846b93f7325674661d952cd957a))
+* **renovate:** copy the automerge rules in instead of extending nix-common ([977d1ff](https://github.com/JeffResc/actions-runner-scaleset-proxmox/commit/977d1ffeacd0cdfc443a9027dfe67b5d6da3e80a))
+
 ## [0.1.5](https://github.com/JeffResc/actions-runner-scaleset-proxmox/compare/actions-runner-scaleset-proxmox-v0.1.4...actions-runner-scaleset-proxmox-v0.1.5) (2026-08-31)
 
 
