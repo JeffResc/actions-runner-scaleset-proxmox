@@ -1,5 +1,7 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "schedule": ["on monday"],
+  "updateNotScheduled": false,
   "extends": [
     "config:recommended"
   ],
@@ -23,6 +25,12 @@
     }
   ],
   "packageRules": [
+    {
+      "description": "Batch non-major updates into one weekly PR. 0.x versions stay separate.",
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "matchCurrentVersion": "!/^v?0\\./",
+      "groupName": "weekly non-major"
+    },
     {
       "description": "Automerge minor, patch, digest and pin updates, and lock file maintenance, once all checks are green. Copied from the nix-common automerge preset: Renovate can't load a preset from that private repo in a public one.",
       "matchUpdateTypes": [
